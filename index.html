@@ -1,0 +1,130 @@
+ <!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapSoul | Adaptive Luxe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0c9c2 0%, #f9deda 100%);
+            --card-glass: rgba(255, 255, 255, 0.25);
+            --accent: #ff385c;
+            --txt: #2d3436;
+        }
+
+        body.galaxy-mode { --bg-grad: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); --accent: #a29bfe; --txt: #ffffff; }
+        body.forest-mode { --bg-grad: linear-gradient(135deg, #134e5e 0%, #71b280 100%); --accent: #2ecc71; --txt: #ffffff; }
+        body.ocean-mode { --bg-grad: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%); --accent: #00d2ff; --txt: #ffffff; }
+
+        body, html {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-grad);
+            margin: 0; padding: 0; height: 100vh;
+            overflow: hidden; color: var(--txt);
+            transition: background 0.8s ease;
+        }
+
+        #digital-clock {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%);
+            z-index: 100; font-size: 14px; font-weight: 700;
+            background: rgba(255, 255, 255, 0.1); padding: 8px 20px; border-radius: 50px; backdrop-filter: blur(10px);
+        }
+
+        /* Login Screen */
+        #auth-screen {
+            height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;
+        }
+        .auth-card {
+            background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(40px);
+            padding: 40px; border-radius: 40px; width: 100%; max-width: 330px; 
+            text-align: center; border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .multiverse-logo { font-size: 42px; font-weight: 800; color: #ff385c; margin-bottom: 30px; }
+        
+        input { 
+            width: 100%; padding: 18px; margin-bottom: 15px; border-radius: 18px; 
+            border: 1px solid rgba(255,255,255,0.4); outline: none; box-sizing: border-box; 
+            background: rgba(255,255,255,0.7); font-size: 16px;
+        }
+        
+        .btn-enter { 
+            width: 100%; padding: 18px; background: #2d3436; color: white; 
+            border-radius: 18px; border: none; font-weight: 700; cursor: pointer; font-size: 16px;
+        }
+
+        #error-text { color: #d63031; font-size: 14px; margin-bottom: 15px; display: none; font-weight: 600; }
+
+        /* Dashboard */
+        #inner-world { display: none; padding: 80px 20px 20px; height: 100vh; box-sizing: border-box; }
+        .vibe-switcher { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; }
+        .vibe-btn { padding: 8px 18px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: inherit; cursor: pointer; }
+        
+        .friend-card { 
+            background: var(--card-glass); backdrop-filter: blur(20px); padding: 20px; 
+            border-radius: 25px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="digital-clock">00:00:00</div>
+
+    <div id="auth-screen">
+        <div class="auth-card">
+            <div class="multiverse-logo">SnapSoul</div>
+            <div id="error-text"></div>
+            <input type="text" id="userInput" placeholder="Username">
+            <input type="password" id="passInput" placeholder="Password">
+            <button class="btn-enter" onclick="checkLogin()">Enter SnapSoul</button>
+        </div>
+    </div>
+
+    <div id="inner-world">
+        <h2>नमस्ते, <span id="user-display">Soulmate</span></h2>
+        <p>अपना वाइब चुनें:</p>
+        <div class="vibe-switcher">
+            <div class="vibe-btn" onclick="changeVibe('default')">🌸 Rose</div>
+            <div class="vibe-btn" onclick="changeVibe('galaxy')">🌌 Galaxy</div>
+            <div class="vibe-btn" onclick="changeVibe('forest')">🌲 Forest</div>
+        </div>
+        
+        <div class="friend-card">
+            <b>ईशा शर्मा</b>
+            <span style="color:green;">● Online</span>
+        </div>
+    </div>
+
+    <script>
+        // Clock function
+        function tick() {
+            document.getElementById('digital-clock').innerText = new Date().toLocaleTimeString('en-GB');
+        }
+        setInterval(tick, 1000); tick();
+
+        // Login Logic
+        function checkLogin() {
+            const u = document.getElementById('userInput').value;
+            const p = document.getElementById('passInput').value;
+            const err = document.getElementById('error-text');
+
+            // Agar login galat hai tabhi show kare
+            if (u === "admin" && p === "12345") {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('inner-world').style.display = 'block';
+                document.getElementById('user-display').innerText = u;
+            } else {
+                // Sirf galat details par message dikhayega
+                err.innerText = "गलत लॉगिन! कृपया सही जानकारी डालें।";
+                err.style.display = "block";
+                document.getElementById('passInput').value = ""; // Password clear
+            }
+        }
+
+        function changeVibe(v) {
+            document.body.className = (v === 'default') ? '' : v + '-mode';
+        }
+    </script>
+</body>
+</html>
